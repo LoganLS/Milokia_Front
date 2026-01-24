@@ -14,3 +14,8 @@ Frontend de l’application Milokia, développé avec Vue 3.
 
 ```bash
 npm install
+```
+
+```bash
+npm run dev
+```
