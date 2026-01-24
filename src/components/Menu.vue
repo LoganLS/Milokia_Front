@@ -96,7 +96,12 @@ function redirectToHome(): void {
   </template>
 
   <VAppBar v-else :elevation="24" prominent color="secondary" class="position-relative">
-    <VImg @click="redirectToHome" src="images/logo.png" class="mx-2 mt-5 pointer" contain />
+    <VImg
+      @click="redirectToHome"
+      src="/src/assets/images/logo.png"
+      class="mx-2 mt-5 pointer"
+      contain
+    />
 
     <VSpacer />
 

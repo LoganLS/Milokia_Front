@@ -11,7 +11,7 @@ defineProps({
 
 <template>
   <img
-    src="/gif/crow.gif"
+    src="/src/assets/gif/crow.gif"
     class="crow"
     :class="crow.startLeft ? 'crow-start-left' : 'crow-start-right'"
   />

@@ -31,7 +31,7 @@ const crows: Array<CrowType> = [
     </template>
     <VRow justify="center">
       <VCol cols="10" class="d-flex" sm="8" md="7" lg="9">
-        <img src="/images/logo.png" alt="Logo Milokia" />
+        <img src="/src/assets/images/logo.png" alt="Logo Milokia" />
       </VCol>
     </VRow>
     <VRow justify="center" class="d-none d-sm-flex">
