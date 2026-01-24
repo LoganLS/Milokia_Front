@@ -1,5 +1,13 @@
 {
   "files": [],
+  "include": ["env.d.ts", "src/**/*", "src/**/*.vue"],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    },
+    "allowJs": true
+  },
   "references": [
     {
       "path": "./tsconfig.node.json"
