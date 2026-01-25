@@ -14,7 +14,7 @@ const router = useRouter()
     <v-progress-circular
       v-show="loadingStore.appIsLoading"
       indeterminate
-      color="primary"
+      color="fourth"
       class="ma-auto"
       :size="100"
     />
