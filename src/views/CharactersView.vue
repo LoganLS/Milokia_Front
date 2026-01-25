@@ -20,34 +20,38 @@ onMounted(() => {
 
 <template>
   <VContainer>
-    <VTabs v-model="tabCategory" color="third" fixed-tabs slider-transition="grow">
-      <VTab
-        v-for="category in characterCategories"
-        :key="category.key"
-      >
-        {{ category.label }}
-      </VTab>
-    </VTabs>
+    <VRow>
+      <VCol cols="8 ma-auto">
+        <VTabs v-model="tabCategory" color="third" fixed-tabs slider-transition="grow">
+          <VTab
+            v-for="category in characterCategories"
+            :key="category.key"
+          >
+            {{ category.label }}
+          </VTab>
+        </VTabs>
 
-    <VTabsWindow v-model="tabCategory">
-      <VTabsWindowItem v-for="category in characterCategories" :key="category.key">
-        <VCard
-          v-for="character in characterStore.charactersByCategory(category.key)"
-          :key="character.firstName"
-          class="mb-4 bg-fourth"
-        >
-          <VCardText class="d-flex align-center">
-            <VAvatar :image="apiPath + character.profilePicturePath" size="80" class="mr-4" />
-            <VCardTitle>
-              {{ character.firstName }} {{ character.lastName }} — {{ character.age }} ans
-            </VCardTitle>
-          </VCardText>
+        <VTabsWindow v-model="tabCategory">
+          <VTabsWindowItem v-for="category in characterCategories" :key="category.key">
+            <VCard
+              v-for="character in characterStore.charactersByCategory(category.key)"
+              :key="character.firstName"
+              class="mb-4 bg-fourth"
+            >
+              <VCardText class="d-flex align-center">
+                <VAvatar :image="apiPath + character.profilePicturePath" size="80" class="mr-4" />
+                <VCardTitle>
+                  {{ character.firstName }} {{ character.lastName }} — {{ character.age }} ans
+                </VCardTitle>
+              </VCardText>
 
-          <VCardText>
-            {{ character.description }}
-          </VCardText>
-        </VCard>
-      </VTabsWindowItem>
-    </VTabsWindow>
+              <VCardText>
+                {{ character.description }}
+              </VCardText>
+            </VCard>
+          </VTabsWindowItem>
+        </VTabsWindow>
+      </VCol>
+    </VRow>
   </VContainer>
 </template>
