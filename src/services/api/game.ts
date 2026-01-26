@@ -1,0 +1,39 @@
+import http from '@/plugins/axios'
+import { useLoadingStore } from '@/stores/loading'
+import { usePlayerStore } from '@/stores/player'
+import { useGameStore } from '@/stores/game'
+
+export async function loadGame(): Promise<void> {
+  const gameStore = useGameStore()
+  const loadingStore = useLoadingStore()
+  const playerStore = usePlayerStore()
+
+  try {
+    loadingStore.setAppIsLoading(true)
+    const gameResponse = await http.get('/api/game', {
+      headers: { Authorization: `Bearer ${playerStore.token}` },
+    })
+    gameStore.setGame(gameResponse.data)
+  } catch (error: any) {
+    throw error
+  } finally {
+    loadingStore.setAppIsLoading(false)
+  }
+}
+
+export async function deplacementToAnotherDecor(decorId: number): Promise<void> {
+  const gameStore = useGameStore()
+  const playerStore = usePlayerStore()
+
+  try {
+    gameStore.setIsLoadingAction(true)
+    const gameResponse = await http.post('/api/game/deplacement/decor/' + decorId, {
+      headers: { Authorization: `Bearer ${playerStore.token}` },
+    })
+    gameStore.setGame(gameResponse.data)
+  } catch (error: any) {
+    throw error
+  } finally {
+    gameStore.setIsLoadingAction(false)
+  }
+}
