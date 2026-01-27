@@ -37,3 +37,20 @@ export async function deplacementToAnotherDecor(decorId: number): Promise<void> 
     gameStore.setIsLoadingAction(false)
   }
 }
+
+export async function answerDialog(dialogId: number): Promise<void> {
+  const gameStore = useGameStore()
+  const playerStore = usePlayerStore()
+
+  try {
+    gameStore.setIsLoadingAction(true)
+    const gameResponse = await http.post('/api/game/answer/dialogue/' + dialogId, {
+      headers: { Authorization: `Bearer ${playerStore.token}` },
+    })
+    gameStore.setGame(gameResponse.data)
+  } catch (error: any) {
+    throw error
+  } finally {
+    gameStore.setIsLoadingAction(false)
+  }
+}
