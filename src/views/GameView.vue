@@ -7,6 +7,8 @@ import Dialogue from '@/components/game/Dialogue.vue'
 import DeplacementPoint from '@/components/game/DeplacementPoint.vue'
 import { loadHero } from '@/services/api/hero'
 import { useHeroStore } from '@/stores/hero'
+import FindableObject from '@/components/game/FindableObject.vue'
+import Inventory from '@/components/game/Inventory.vue'
 
 const gameStore = useGameStore()
 const heroStore = useHeroStore()
@@ -24,7 +26,7 @@ onMounted(async () => {
 <template>
   <VContainer>
     <VRow>
-      <VCol cols="12" md="11" xl="8" class="ma-auto">
+      <VCol cols="10" xl="8" class="ma-auto">
         <VSheet
           v-if="!loadingStore.appIsLoading && gameStore.game && heroStore.hero"
           class="game-scene"
@@ -41,6 +43,10 @@ onMounted(async () => {
             v-if="gameStore.game.dialogue === undefined"
             :deplacement-points="gameStore.game.currentDecor.deplacementPoints"
           />
+          <FindableObject
+            :findable-objects="gameStore.game.findableObjects"
+          />
+          <Inventory :inventory="gameStore.game.inventory" />
         </VSheet>
       </VCol>
     </VRow>
@@ -49,11 +55,11 @@ onMounted(async () => {
 
 <style scoped>
 .game-scene {
+  position: relative;
   height: 85vh;
   margin-top: 20px;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  overflow: hidden;
 }
 </style>

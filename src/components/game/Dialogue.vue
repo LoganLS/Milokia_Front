@@ -110,4 +110,8 @@ async function onSelectAnswer(answer: AnswerDialogue) {
   opacity: 0.8;
   pointer-events: none;
 }
+
+.dialogue-bottom {
+  overflow: hidden;
+}
 </style>
