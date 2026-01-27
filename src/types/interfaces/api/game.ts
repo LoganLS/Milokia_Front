@@ -7,6 +7,8 @@ export interface Game {
     picturePath: string
     deplacementPoints: Array<DeplacementPoint>
   }
+  inventory: Inventory
+  findableObjects: Array<FindableObject>
 }
 
 export interface DeplacementPoint {
@@ -38,4 +40,20 @@ export interface AnswerDialogue {
 export interface Character {
   picturePath: string
   baseFriendShipLevel: number
+}
+
+export interface Inventory {
+  objects: Array<Object>
+}
+
+interface Object {
+  id: number
+  name: string
+  picturePath: string
+}
+
+export interface FindableObject {
+  object: Object
+  positionTop: string
+  positionLeft: string
 }

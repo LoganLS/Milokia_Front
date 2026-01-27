@@ -27,7 +27,7 @@ export async function deplacementToAnotherDecor(decorId: number): Promise<void> 
 
   try {
     gameStore.setIsLoadingAction(true)
-    const gameResponse = await http.post('/api/game/deplacement/decor/' + decorId, {
+    const gameResponse = await http.post('/api/game/deplacement/decors/' + decorId, {
       headers: { Authorization: `Bearer ${playerStore.token}` },
     })
     gameStore.setGame(gameResponse.data)
@@ -44,7 +44,24 @@ export async function answerDialog(dialogId: number): Promise<void> {
 
   try {
     gameStore.setIsLoadingAction(true)
-    const gameResponse = await http.post('/api/game/answer/dialogue/' + dialogId, {
+    const gameResponse = await http.post('/api/game/answer/dialogues/' + dialogId, {
+      headers: { Authorization: `Bearer ${playerStore.token}` },
+    })
+    gameStore.setGame(gameResponse.data)
+  } catch (error: any) {
+    throw error
+  } finally {
+    gameStore.setIsLoadingAction(false)
+  }
+}
+
+export async function findFindableObject(findableObjectId: number): Promise<void> {
+  const gameStore = useGameStore()
+  const playerStore = usePlayerStore()
+
+  try {
+    gameStore.setIsLoadingAction(true)
+    const gameResponse = await http.post('/api/game/find/findable_objects/' + findableObjectId, {
       headers: { Authorization: `Bearer ${playerStore.token}` },
     })
     gameStore.setGame(gameResponse.data)
