@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia'
 import type { Character } from '@/types/interfaces/api/character'
-import { CharacterCategory } from '@/enums/characterCategory.enum'
+import { CharacterCategoryEnum } from '@/enums/characterCategory.enum'
 
 interface CharacterState {
   characters: Array<Character>
@@ -11,7 +11,7 @@ export const useCharacterStore = defineStore('character', {
     characters: [],
   }),
   getters: {
-    charactersByCategory: (state) => (category: CharacterCategory) =>
+    charactersByCategory: (state) => (category: CharacterCategoryEnum) =>
       state.characters.filter((c) => c.category === category),
   },
   actions: {

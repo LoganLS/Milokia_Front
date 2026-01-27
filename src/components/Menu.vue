@@ -74,7 +74,7 @@ function redirectToHome(): void {
       <template v-for="(item, index) in itemsMenu" :key="index">
         <VBtn v-if="item.isShownOutsideDrawer" :to="item.route">
           <VIcon :icon="item.icon" />
-          <span v-if="item.hasLabelShownOutsideDrawer" class="ml-2">
+          <span v-if="item.hasLabelShownOutsideDrawer" class="ml-2 text-third">
             {{ item.label }}
           </span>
         </VBtn>
@@ -96,18 +96,15 @@ function redirectToHome(): void {
   </template>
 
   <VAppBar v-else :elevation="24" prominent color="secondary" class="position-relative">
-    <VImg
-      @click="redirectToHome"
-      src="/src/assets/images/logo.png"
-      class="mx-2 mt-5 pointer"
-      contain
-    />
+    <div class="cursor-pointer" @click="redirectToHome">
+      <VImg src="/src/assets/images/logo.png" class="ml-2 mt-5" width="130" />
+    </div>
 
     <VSpacer />
 
     <VBtn v-for="(item, index) in itemsMenu" :key="index" :to="item.route" class="mx-1">
       <VIcon :icon="item.icon" />
-      <span class="ml-2 text-white">{{ item.label }}</span>
+      <span class="ml-2 text-third">{{ item.label }}</span>
     </VBtn>
   </VAppBar>
 </template>

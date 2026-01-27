@@ -2,14 +2,14 @@
 import { ref, onMounted } from 'vue'
 import { useCharacterStore } from '@/stores/character'
 import { loadCharacters } from '@/services/api/character'
-import { CharacterCategory } from '@/enums/characterCategory.enum'
+import { CharacterCategoryEnum } from '@/enums/characterCategory.enum'
 
 const characterStore = useCharacterStore()
 const tabCategory = ref(0)
 const characterCategories = [
-  { key: CharacterCategory.MAN_FRIEND, label: 'Garçons' },
-  { key: CharacterCategory.WOMAN_FRIEND, label: 'Filles' },
-  { key: CharacterCategory.FAMILY, label: 'Famille' },
+  { key: CharacterCategoryEnum.MAN_FRIEND, label: 'Garçons' },
+  { key: CharacterCategoryEnum.WOMAN_FRIEND, label: 'Filles' },
+  { key: CharacterCategoryEnum.FAMILY, label: 'Famille' },
 ]
 const apiPath = import.meta.env.VITE_APP_BACKEND_BASE_URL
 

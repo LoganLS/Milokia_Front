@@ -11,6 +11,7 @@ import CharactersView from '../views/CharactersView.vue'
 import GameView from '../views/GameView.vue'
 import { useMessageApiStore } from '@/stores/messageApi'
 import { usePlayerStore } from '@/stores/player'
+import { useLoadingStore } from '@/stores/loading'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -94,6 +95,8 @@ function isIdentified(to: RouteLocation): boolean {
 router.beforeEach(async (to, from, next) => {
   const playerStore = usePlayerStore()
   const messageApiStore = useMessageApiStore()
+  const loadingStore = useLoadingStore()
+  loadingStore.setAppIsLoading(false)
   if (to.path === '/logout') {
     try {
       playerStore.$reset()
@@ -109,10 +112,6 @@ router.beforeEach(async (to, from, next) => {
   }
 
   if (!isIdentified(to)) {
-    //try {
-    // await playerStore.login(to)
-    console.log('login ?')
-    //}
     return next({ name: 'Login' })
   }
 
