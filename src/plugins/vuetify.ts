@@ -4,7 +4,7 @@ import * as directives from 'vuetify/directives'
 import 'vuetify/styles'
 import '@mdi/font/css/materialdesignicons.css'
 
-const LightTheme: any = {
+const LightTheme: unknown = {
   dark: false,
   variables: {},
   colors: {

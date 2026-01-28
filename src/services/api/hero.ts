@@ -16,7 +16,7 @@ export async function loadHero(): Promise<void> {
       headers: { Authorization: `Bearer ${playerStore.token}` },
     })
     heroStore.setHero(heroResponse.data)
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error
   }
 }

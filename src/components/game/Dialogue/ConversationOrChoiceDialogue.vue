@@ -14,7 +14,12 @@ const apiPath = import.meta.env.VITE_APP_BACKEND_BASE_URL
 
 <template>
   <div class="section-character">
-    <VSheet v-if="dialogue.dialogueDetail.text" elevation="12" rounded class="section-dialogue bg-secondary">
+    <VSheet
+      v-if="dialogue.dialogueDetail.text"
+      elevation="12"
+      rounded
+      class="section-dialogue bg-secondary"
+    >
       <p class="text-pre-wrap">
         {{ dialogue.dialogueDetail.text }}
       </p>

@@ -33,7 +33,12 @@ async function onFindObject(findableObject: FindableObject) {
     }"
     @click="onFindObject(findableObject)"
   >
-    <VImg :src="apiPath + findableObject.object.picturePath" cover class="findable-object-img" width="150px"/>
+    <VImg
+      :src="apiPath + findableObject.object.picturePath"
+      cover
+      class="findable-object-img"
+      width="150px"
+    />
   </div>
 </template>
 

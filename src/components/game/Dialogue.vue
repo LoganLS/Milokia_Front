@@ -1,11 +1,9 @@
 <script setup lang="ts">
 import { AnswerDialogue, Dialogue } from '@/types/interfaces/api/game'
 import { PropType } from 'vue'
-import MonologueDialogue from '@/components/game/Dialogue/MonologueDialogue.vue'
 import NotificationDialogue from '@/components/game/Dialogue/NotificationDialogue.vue'
 import EventDialogue from '@/components/game/Dialogue/EventDialogue.vue'
 import ConversationOrChoiceDialogue from '@/components/game/Dialogue/ConversationOrChoiceDialogue.vue'
-import ChoiceDialogue from '@/components/game/Dialogue/ChoiceDialogue.vue'
 import { DialogueTypeEnum } from '@/enums/dialogueTypeEnum'
 import { useGameStore } from '@/stores/game'
 import { Hero } from '@/types/interfaces/api/hero'
@@ -35,10 +33,6 @@ async function onSelectAnswer(answer: AnswerDialogue) {
 <template>
   <div v-if="dialogue" class="dialogue-screen">
     <div class="dialogue-center">
-      <MonologueDialogue
-        v-if="dialogue.dialogueType === DialogueTypeEnum.MONOLOGUE"
-        :dialogue="dialogue"
-      />
       <NotificationDialogue
         v-if="dialogue.dialogueType === DialogueTypeEnum.NOTIFICATION"
         :dialogue="dialogue"

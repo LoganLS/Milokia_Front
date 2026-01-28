@@ -20,18 +20,18 @@ xhr.interceptors.request.use(
   (config: AxiosRequestConfig) => {
     const playerStore = usePlayerStore()
     if (playerStore.token) {
-      ;;(config.headers as any).Authorization = 'Bearer ' + playerStore.token
+      ;(config.headers as unknown).Authorization = 'Bearer ' + playerStore.token
     }
     return config
   },
-  (error: any) => {
+  (error: unknown) => {
     return Promise.reject(error)
   },
 )
 
 xhr.interceptors.response.use(
   (response: AxiosResponse) => response,
-  (error: any) => {
+  (error: unknown) => {
     const messageApiStore = useMessageApiStore()
     if (error.response) {
       console.log(error)

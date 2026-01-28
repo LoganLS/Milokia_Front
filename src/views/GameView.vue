@@ -16,10 +16,7 @@ const loadingStore = useLoadingStore()
 const apiPath = import.meta.env.VITE_APP_BACKEND_BASE_URL
 
 onMounted(async () => {
-  await Promise.all([
-    loadHero(),
-    loadGame(),
-  ])
+  await Promise.all([loadHero(), loadGame()])
 })
 </script>
 
@@ -35,17 +32,12 @@ onMounted(async () => {
             backgroundImage: `url(${apiPath + gameStore.game.currentDecor.picturePath})`,
           }"
         >
-          <Dialogue
-            :dialogue="gameStore.game.dialogue"
-            :hero="heroStore.hero"
-          />
+          <Dialogue :dialogue="gameStore.game.dialogue" :hero="heroStore.hero" />
           <DeplacementPoint
             v-if="gameStore.game.dialogue === undefined"
             :deplacement-points="gameStore.game.currentDecor.deplacementPoints"
           />
-          <FindableObject
-            :findable-objects="gameStore.game.findableObjects"
-          />
+          <FindableObject :findable-objects="gameStore.game.findableObjects" />
           <Inventory :inventory="gameStore.game.inventory" />
         </VSheet>
       </VCol>

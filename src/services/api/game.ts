@@ -14,7 +14,7 @@ export async function loadGame(): Promise<void> {
       headers: { Authorization: `Bearer ${playerStore.token}` },
     })
     gameStore.setGame(gameResponse.data)
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error
   } finally {
     loadingStore.setAppIsLoading(false)
@@ -31,7 +31,7 @@ export async function deplacementToAnotherDecor(decorId: number): Promise<void> 
       headers: { Authorization: `Bearer ${playerStore.token}` },
     })
     gameStore.setGame(gameResponse.data)
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error
   } finally {
     gameStore.setIsLoadingAction(false)
@@ -48,7 +48,7 @@ export async function answerDialog(dialogId: number): Promise<void> {
       headers: { Authorization: `Bearer ${playerStore.token}` },
     })
     gameStore.setGame(gameResponse.data)
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error
   } finally {
     gameStore.setIsLoadingAction(false)
@@ -65,7 +65,7 @@ export async function findFindableObject(findableObjectId: number): Promise<void
       headers: { Authorization: `Bearer ${playerStore.token}` },
     })
     gameStore.setGame(gameResponse.data)
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error
   } finally {
     gameStore.setIsLoadingAction(false)

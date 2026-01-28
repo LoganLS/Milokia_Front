@@ -19,7 +19,7 @@ export async function loadCharacters(): Promise<void> {
       headers: { Authorization: `Bearer ${playerStore.token}` },
     })
     characterStore.setCharacters(charactersResponse.data)
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error
   } finally {
     loadingStore.setAppIsLoading(false)
