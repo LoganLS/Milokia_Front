@@ -97,6 +97,11 @@ router.beforeEach(async (to, from, next) => {
   const messageApiStore = useMessageApiStore()
   const loadingStore = useLoadingStore()
   loadingStore.setAppIsLoading(false)
+
+  if (from.path === '/connexion') {
+    messageApiStore.$reset()
+  }
+
   if (to.path === '/logout') {
     try {
       playerStore.$reset()
@@ -105,7 +110,7 @@ router.beforeEach(async (to, from, next) => {
     } catch {
       return next({ name: from.name ? from.name : 'Home' })
     }
-  }
+    }
 
   if (to.name === undefined) {
     return next({ name: 'Home' })

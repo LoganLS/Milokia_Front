@@ -30,7 +30,7 @@ const { value: username, errorMessage: usernameError } = useField('username')
 const { value: plainPassword, errorMessage: plainPasswordError } = useField('plainPassword')
 const { value: confirmPassword, errorMessage: confirmPasswordError } = useField('confirmPassword')
 
-let loading = ref(false)
+const loading = ref(false)
 
 const playerStore = usePlayerStore()
 const onSubmit = handleSubmit(async (values) => {

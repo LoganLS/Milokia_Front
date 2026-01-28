@@ -28,7 +28,7 @@ export async function login(form: LoginFormType): Promise<void> {
     })
     playerStore.setPlayer(playerResponse.data)
     messageApiStore.$reset()
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error
   }
 }
@@ -42,7 +42,7 @@ export async function register(form: RegisterFormType): Promise<void> {
       'Vous pouvez désormais valider votre compte en cliquant sur le lien envoyé par mail.',
       response.status,
     )
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error
   }
 }
@@ -56,7 +56,7 @@ export async function forgotPassword(form: ForgotPasswordFormType) {
       'Un mail vous permettant de modifier votre mot de passe a été envoyé.',
       response.status,
     )
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error
   }
 }
@@ -70,7 +70,7 @@ export async function resetPasswordWithToken(form: ResetPasswordWithTokenFormTyp
       'Votre mot de passe a bien été modifié. Vous pouvez désormais vous connectez avec ce nouveau mot de passe.',
       response.status,
     )
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error
   }
 }
@@ -84,7 +84,7 @@ export async function sendBackEmailConfirmation(form: SendBackEmailConfirmationF
       'Un email vous permettant de valider votre compte a été envoyé.',
       response.status,
     )
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error
   }
 }
@@ -99,7 +99,7 @@ export async function validateAccountWithToken(token: string) {
       token: token,
     })
     messageApiStore.setMessage('Votre compte a bien été validé', response.status)
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error
   } finally {
     loadingStore.setAppIsLoading(false)

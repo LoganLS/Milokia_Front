@@ -5,7 +5,7 @@ yup.setLocale({
     required: 'Le champ est requis',
   },
   string: {
-    email: 'Le champ doit être un email valide',
+    email: 'eLe champ doit être un email valid',
     min: 'Le champ doit faire au moins ${min} caractères',
   },
 })

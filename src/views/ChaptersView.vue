@@ -23,7 +23,7 @@ onMounted(() => {
         class="d-flex flex-column align-center mb-4"
       >
         <VCard class="w-100 bg-primary">
-          <VImg :src="apiPath + chapter.picturePath" cover height="400px"/>
+          <VImg :src="apiPath + chapter.picturePath" cover height="400px" />
           <VCardTitle class="text-center font-bold bg-primary">
             {{ chapter.name }}
           </VCardTitle>

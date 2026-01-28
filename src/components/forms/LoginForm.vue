@@ -21,7 +21,7 @@ const { handleSubmit } = useForm({
 const { value: email, errorMessage: emailError } = useField('email')
 const { value: password, errorMessage: passwordError } = useField('password')
 
-let loading = ref(false)
+const loading = ref(false)
 
 const playerStore = usePlayerStore()
 const onSubmit = handleSubmit(async (values) => {

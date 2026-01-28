@@ -19,7 +19,7 @@ export async function loadChapters(): Promise<void> {
       headers: { Authorization: `Bearer ${playerStore.token}` },
     })
     chapterStore.setChapters(chaptersResponse.data)
-  } catch (error: any) {
+  } catch (error: unknown) {
     throw error
   } finally {
     loadingStore.setAppIsLoading(false)

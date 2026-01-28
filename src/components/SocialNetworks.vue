@@ -13,10 +13,7 @@
           </a>
         </VCol>
         <VCol cols="2" md="1" align="center">
-          <a
-            href="https://www.instagram.com/milokia"
-            target="_blank"
-          >
+          <a href="https://www.instagram.com/milokia" target="_blank">
             <VIcon size="50"> mdi-instagram </VIcon>
           </a>
         </VCol>

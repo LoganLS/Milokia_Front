@@ -23,10 +23,7 @@ onMounted(() => {
     <VRow>
       <VCol cols="8 ma-auto">
         <VTabs v-model="tabCategory" color="third" fixed-tabs slider-transition="grow">
-          <VTab
-            v-for="category in characterCategories"
-            :key="category.key"
-          >
+          <VTab v-for="category in characterCategories" :key="category.key">
             {{ category.label }}
           </VTab>
         </VTabs>
